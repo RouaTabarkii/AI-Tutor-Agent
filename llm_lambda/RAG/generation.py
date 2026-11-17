@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
 from langchain_core.prompts import ChatPromptTemplate
-from retrieval import search_content
+from llm_lambda.RAG.retrieval import search_content
 
 
 load_dotenv()

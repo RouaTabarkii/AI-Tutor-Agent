@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .env
 TutorEnv/
+
+
+llm_lambda/qdrant_data/
+llm_lambda/RAG/uploaded_files/

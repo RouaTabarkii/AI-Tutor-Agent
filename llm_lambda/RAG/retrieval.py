@@ -5,6 +5,8 @@ from pathlib import Path
 from langchain_qdrant import QdrantVectorStore
 import numpy as np
 from qdrant_client import QdrantClient, models
+import unicodedata
+
 
 
 client = QdrantClient(url="http://localhost:6333")
@@ -22,6 +24,16 @@ embeddings = HuggingFaceEmbeddings(
 
 
 
+def normalize(name: str) -> str:
+    name = Path(name.strip()).stem                      
+    name = unicodedata.normalize("NFKD", name)          
+    name = "".join(c for c in name if not unicodedata.combining(c)) 
+    name = name.casefold()                              
+    name = name.replace("_", " ").replace("-", " ")     
+    name = " ".join(name.split())                       
+    return name
+
+
 def ingestion(file_path):
     reader = PyPDFLoader(Path(file_path))   
     pages = reader.load()
@@ -31,7 +43,11 @@ def ingestion(file_path):
 
     text = split_text.split_documents(pages)
 
-
+    for chunk in text :
+        file = Path(chunk.metadata["source"])
+        chunk.metadata["filename"] =file.stem
+        chunk.metadata["normalized_file_name"] = normalize(file.stem)
+    
     vector_store = QdrantVectorStore.from_documents(
             
             documents=text,
@@ -98,3 +114,29 @@ def search_content(file_path,user_input) :
 
 
 
+def get_page_num(filename:str) :
+    points, curseur = client.scroll(
+        collection_name="ai_tutor",
+        limit=1,
+        scroll_filter=models.Filter(
+            must = [
+                models.FieldCondition(
+                    key="metadata.normalized_file_name",
+                    match=models.MatchValue(value=normalize(filename)),
+    )            ]
+        ),
+        with_payload=["metadata.total_pages"],
+    )
+
+    print(points[0].payload)
+
+
+# def page_num(scroll = ScrollRequest) :
+    
+
+
+# ingestion(file_path)
+get_page_num("TeSt")
+
+
+#sna3t fct traja3li nbr des pages de doc selon nom de fichier normalized + ba3d bch n7awlha tool
