@@ -6,3 +6,7 @@ TutorEnv/
 
 llm_lambda/qdrant_data/
 llm_lambda/RAG/uploaded_files/
+
+
+# Documents PDF téléversés
+llm_lambda/backend/uploaded_files/*.pdf
