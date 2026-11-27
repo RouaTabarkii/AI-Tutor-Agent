@@ -26,7 +26,7 @@ An AI-powered tutor that assists students by answering questions, generating ass
 - RAG
 - Groq
 - LLM
-- Streamlit
+- React (Vit)
 
 ## 4. Installation :
 - git clone http://RouaTabarkii/AI-Tutor-Agent
